@@ -14,6 +14,12 @@ export const expenseCatagories: ExpenseCategoriesType = {
         icon: Icons.House,
         bgColor: "#075985"
     },
+    education: {
+        label: "Education",
+        value: "education",
+        icon: Icons.GraduationCap,
+        bgColor: "#7c3aed"
+    },
     utilities: {
         label: "Utilities",
         value: "utilities",
@@ -25,6 +31,12 @@ export const expenseCatagories: ExpenseCategoriesType = {
         value: "transportation",
         icon: Icons.Car,
         bgColor: "#b45309"
+    },
+    shopping: {
+        label: "Shopping",
+        value: "shopping",
+        icon: Icons.ShoppingBag,
+        bgColor: "#db2777"
     },
     entertainment: {
         label: "Entertainment",
@@ -68,12 +80,27 @@ export const expenseCatagories: ExpenseCategoriesType = {
         icon: Icons.User,
         bgColor: "#a21caf"
     },
+    lendingmoney: {
+        label: "Lending Money",
+        value: "lendingmoney",
+        icon: Icons.HandCoins,
+        bgColor: "#16a34a"
+
+    },
+    phone: {
+        label: "Phone",
+        value: "phone",
+        icon: Icons.DeviceMobile,
+        bgColor: "#2563eb"
+
+    },
     Others: {
         label: "Others",
         value: "Others",
         icon: Icons.DotsThreeOutline,
         bgColor: "#525252"
     },
+
 
 };
 
@@ -83,7 +110,7 @@ export const incomeCatagory: CategoryType = {
     icon: Icons.CurrencyDollarSimple,
     bgColor: "#16a34a"
 };
-export const transactionTypes=[
-    {label:"Expense",value:"expense"},
-    {label:"Income",value:"income"},
+export const transactionTypes = [
+    { label: "Expense", value: "expense" },
+    { label: "Income", value: "income" },
 ];
