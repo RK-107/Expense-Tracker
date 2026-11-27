@@ -163,7 +163,7 @@ const transactionModal = () => {
                     leftIcon={<BackButton></BackButton>}
                     style={{ marginBottom: spacingY._10 }}
                 />
-                {/* Ekhane Amra name and Avaatar Change er Form Dibo */}
+                
                 <ScrollView contentContainerStyle={styles.form} showsVerticalScrollIndicator={false}>
 
                     {/* Drop Down Here  kon type khoros or income */}

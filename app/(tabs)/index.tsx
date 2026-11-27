@@ -62,7 +62,7 @@ const Home = () => {
           <TransactionList
             data={recentTransactions}
             loading={transactionLoading}
-            title='Recenect  Transactions'
+            title='Recent  Transactions'
             emptyListMessage='No Transaction added Yet'
 
           />

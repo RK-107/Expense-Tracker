@@ -18,7 +18,7 @@ import { useRoute } from '@react-navigation/native'
 import { useRouter } from 'expo-router'
 const Profile = () => {
   const { user } = useAuth();
-  const router=useRouter();
+  const router = useRouter();
   const accountOptions: accountOptionType[] = [
     {
       title: "Edit Profile",
@@ -68,31 +68,43 @@ const Profile = () => {
       // routeName:'/(modals)/profileModal',
       bgColor: "hsla(347, 77%, 50%, 0.90)",
     },
+    {
+      title: "Export PDF",
+      icon: (
+        <Icons.FilePdf
+          size={26}
+          color={colors.white}
+          weight='fill'
+        />
+      ),
+      routeName: '/(modals)/exportPDFModal',
+      bgColor: "hsl(199, 89%, 40%)",
+    },
   ]
-  const handleLogout=async()=>{
-      await signOut(auth);
-    }
-  const showLogoutAlert=()=>{
-    Alert.alert("Confirm","Are You sure you want to logout?",[
+  const handleLogout = async () => {
+    await signOut(auth);
+  }
+  const showLogoutAlert = () => {
+    Alert.alert("Confirm", "Are You sure you want to logout?", [
       {
-        text:"Cancel",
-        onPress:()=>console.log("cancel logout"),
-        style:"cancel",
+        text: "Cancel",
+        onPress: () => console.log("cancel logout"),
+        style: "cancel",
       },
       {
-        text:"Logout",
-        onPress:()=>handleLogout(),
-        style:"destructive",
+        text: "Logout",
+        onPress: () => handleLogout(),
+        style: "destructive",
       }
     ])
   }
-  const handlePress=(item:accountOptionType)=>{
-      if(item.title=='Logout'){
-         showLogoutAlert();
-      }
-      if(item.routeName){
-        router.push(item.routeName);
-      }
+  const handlePress = (item: accountOptionType) => {
+    if (item.title == 'Logout') {
+      showLogoutAlert();
+    }
+    if (item.routeName) {
+      router.push(item.routeName);
+    }
   };
 
   return (
@@ -127,20 +139,20 @@ const Profile = () => {
           {
             accountOptions.map((item, index) => {
               return (
-                <Animated.View entering={FadeInDown.delay(index*50).springify().damping(16)} key={index.toString()} style={styles.listItems}>
-                  <TouchableOpacity style={styles.flexRow} onPress={()=>handlePress(item)}>
+                <Animated.View entering={FadeInDown.delay(index * 50).springify().damping(16)} key={index.toString()} style={styles.listItems}>
+                  <TouchableOpacity style={styles.flexRow} onPress={() => handlePress(item)}>
                     {/* Icon */}
                     <View style={[styles.listIcon, { backgroundColor: item.bgColor }]}>
                       {item.icon && item.icon}
 
                     </View>
-                    <Typo size={16} style={{flex:1}} fontWeight={"500"}>{item.title}</Typo>
+                    <Typo size={16} style={{ flex: 1 }} fontWeight={"500"}>{item.title}</Typo>
                     <Icons.CaretRight
-                    size={verticalScale(20)}
-                    weight='bold'
-                    color={colors.white}
+                      size={verticalScale(20)}
+                      weight='bold'
+                      color={colors.white}
                     />
-          
+
                   </TouchableOpacity>
                 </Animated.View>
               )

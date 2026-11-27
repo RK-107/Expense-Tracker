@@ -148,7 +148,7 @@ const revertAndUpdateWallets = async (
             }
 
             // user jodi expense ak wallet theke onno wallet e shift kore but oi wallet e jothesto tk nai
-            if (newWallet.amount! < newTransactionAmount) {
+            if (Number(newWallet.amount) < newTransactionAmount) {
                 return { success: false, msg: "The Selected Wallet don't have enough balance" }
             }
         }

@@ -27,7 +27,7 @@ const Login = () => {
         //  console.log("Good to go")
         setIsLoading(true);
         const res = await loginUser(emailRef.current, passwordRef.current);
-        console.log("LOGIN RESULT:", res);
+        // console.log("LOGIN RESULT:", res);
         setIsLoading(false);
         if (!res.success) {
             Alert.alert('Login', res.msg);

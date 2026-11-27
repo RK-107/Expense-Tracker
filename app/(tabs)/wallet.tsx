@@ -114,4 +114,4 @@ const styles = StyleSheet.create({
     paddingVertical: spacingY._25,
     paddingTop: spacingY._15,
   }
-})
+}) 
