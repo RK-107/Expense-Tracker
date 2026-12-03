@@ -80,6 +80,18 @@ const Profile = () => {
       routeName: '/(modals)/exportPDFModal',
       bgColor: "hsl(199, 89%, 40%)",
     },
+    {
+      title: "Auto Transactions",
+      icon: (
+        <Icons.ArrowsClockwise
+          size={26}
+          color={colors.white}
+          weight='fill'
+        />
+      ),
+      routeName: '/(modals)/recurringModal',
+      bgColor: "hsl(32, 95%, 44%)",
+    },
   ]
   const handleLogout = async () => {
     await signOut(auth);

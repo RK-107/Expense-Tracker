@@ -2,8 +2,10 @@ import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import { Tabs } from 'expo-router'
 import CustomTabs from '@/components/CustomTabs'
+import useRecurringProcessor from '@/hooks/useRecurringProcessor'
 
 const _layout = () => {
+  useRecurringProcessor();
   return (
    <Tabs tabBar={(props)=> <CustomTabs{...props}/>} screenOptions={{headerShown:false}}>
     <Tabs.Screen name='index'/>
