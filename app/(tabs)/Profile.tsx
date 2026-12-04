@@ -1,4 +1,4 @@
-import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import ScreenWrapper from '@/components/ui/ScreenWrapper'
 import Typo from '@/components/ui/Typo'
@@ -57,18 +57,6 @@ const Profile = () => {
       bgColor: colors.neutral600,
     },
     {
-      title: "Logout",
-      icon: (
-        <Icons.Power
-          size={26}
-          color={colors.white}
-          weight='fill'
-        />
-      ),
-      // routeName:'/(modals)/profileModal',
-      bgColor: "hsla(347, 77%, 50%, 0.90)",
-    },
-    {
       title: "Export PDF",
       icon: (
         <Icons.FilePdf
@@ -91,6 +79,30 @@ const Profile = () => {
       ),
       routeName: '/(modals)/recurringModal',
       bgColor: "hsl(32, 95%, 44%)",
+    },
+    {
+      title: "Low Balance Alert",
+      icon: (
+        <Icons.BellRinging
+          size={26}
+          color={colors.white}
+          weight='fill'
+        />
+      ),
+      routeName: '/(modals)/lowBalanceModal',
+      bgColor: "hsl(45, 93%, 40%)",
+    },
+    {
+      title: "Logout",
+      icon: (
+        <Icons.Power
+          size={26}
+          color={colors.white}
+          weight='fill'
+        />
+      ),
+      // routeName:'/(modals)/profileModal',
+      bgColor: "hsla(347, 77%, 50%, 0.90)",
     },
   ]
   const handleLogout = async () => {
@@ -147,11 +159,16 @@ const Profile = () => {
           </View>
         </View>
         {/* Here will Be Alll the Options in Profile  */}
-        <View style={styles.accountOptions}>
+        <ScrollView
+          style={styles.accountOptions}
+          contentContainerStyle={{ paddingBottom: verticalScale(40) }}
+          showsVerticalScrollIndicator={false}
+        >
           {
             accountOptions.map((item, index) => {
               return (
                 <Animated.View entering={FadeInDown.delay(index * 50).springify().damping(16)} key={index.toString()} style={styles.listItems}>
+                  
                   <TouchableOpacity style={styles.flexRow} onPress={() => handlePress(item)}>
                     {/* Icon */}
                     <View style={[styles.listIcon, { backgroundColor: item.bgColor }]}>
@@ -170,7 +187,7 @@ const Profile = () => {
               )
             })
           }
-        </View>
+        </ScrollView>
       </View>
     </ScreenWrapper>
   )

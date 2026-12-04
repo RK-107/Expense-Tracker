@@ -3,8 +3,10 @@ import React from 'react'
 import { Tabs } from 'expo-router'
 import CustomTabs from '@/components/CustomTabs'
 import useRecurringProcessor from '@/hooks/useRecurringProcessor'
+import useLowBalanceWarning from '@/hooks/useLowBalanceWarning'
 
 const _layout = () => {
+  useLowBalanceWarning();
   useRecurringProcessor();
   return (
    <Tabs tabBar={(props)=> <CustomTabs{...props}/>} screenOptions={{headerShown:false}}>
