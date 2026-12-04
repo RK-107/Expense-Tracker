@@ -53,7 +53,7 @@ const Profile = () => {
           weight='fill'
         />
       ),
-      // routeName:'/(modals)/profileModal',
+     routeName: '/(modals)/privacyModal',
       bgColor: colors.neutral600,
     },
     {
