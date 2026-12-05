@@ -1,8 +1,11 @@
 import { expenseCatagories } from "@/constants/data";
 import { ResponseType, TransactionType, WalletType } from "@/types";
 import { Timestamp } from "firebase/firestore";
+import { Platform } from "react-native";
 import * as Print from "expo-print";
 import * as Sharing from "expo-sharing";
+// Expo SDK 54+: use "expo-file-system/legacy". On SDK 53 or older, use "expo-file-system".
+import * as FileSystem from "expo-file-system/legacy";
 
 export type PeriodKey = "7d" | "month" | "30d" | "year" | "all";
 export type TypeFilter = "all" | "income" | "expense";
@@ -62,7 +65,7 @@ const escapeHtml = (text: string) =>
 const formatDate = (d: Date) =>
     d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 
-type PdfOptions = {
+export type PdfOptions = {
     transactions: TransactionType[];
     wallets: WalletType[];
     userName: string;
@@ -171,7 +174,7 @@ const buildHtml = ({
 </html>`;
 };
 
-// Builds the PDF file and opens the share sheet (save / send / print)
+// Builds the PDF file and opens the share sheet (send / print / other apps)
 export const generateTransactionsPdf = async (
     options: PdfOptions
 ): Promise<ResponseType> => {
@@ -197,5 +200,56 @@ export const generateTransactionsPdf = async (
         return { success: true, data: uri };
     } catch (err: any) {
         return { success: false, msg: err?.message || "Failed to create the PDF" };
+    }
+};
+
+// Android: lets the user pick a folder (e.g. Downloads) and saves the PDF there.
+// iOS: opens the share sheet, where "Save to Files" is available.
+export const savePdfToPhone = async (
+    options: PdfOptions
+): Promise<ResponseType> => {
+    try {
+        const { uri } = await Print.printToFileAsync({
+            html: buildHtml(options),
+            base64: false,
+        });
+
+        if (Platform.OS === "android") {
+            const SAF = FileSystem.StorageAccessFramework;
+            const perm = await SAF.requestDirectoryPermissionsAsync();
+            if (!perm.granted) {
+                return { success: false, msg: "Folder permission was not granted." };
+            }
+
+            const base64 = await FileSystem.readAsStringAsync(uri, {
+                encoding: FileSystem.EncodingType.Base64,
+            });
+            const fileName = `transactions-${Date.now()}`;
+            const fileUri = await SAF.createFileAsync(
+                perm.directoryUri,
+                fileName,
+                "application/pdf"
+            );
+            await FileSystem.writeAsStringAsync(fileUri, base64, {
+                encoding: FileSystem.EncodingType.Base64,
+            });
+
+            return { success: true, msg: "PDF saved to the selected folder." };
+        }
+
+        // iOS
+        if (!(await Sharing.isAvailableAsync())) {
+            return {
+                success: false,
+                msg: "Sharing is not available on this device.",
+            };
+        }
+        await Sharing.shareAsync(uri, {
+            mimeType: "application/pdf",
+            UTI: "com.adobe.pdf",
+        });
+        return { success: true };
+    } catch (err: any) {
+        return { success: false, msg: err?.message || "Failed to save the PDF" };
     }
 };

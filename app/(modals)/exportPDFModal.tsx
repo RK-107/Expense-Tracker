@@ -2,7 +2,7 @@ import { Alert, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-nat
 import React, { useMemo, useState } from 'react'
 import Typo from '@/components/ui/Typo'
 import { colors, radius, spacingX, spacingY } from '@/constants/Theme'
-import { scale, verticalScale } from '@/Utilites/Styles'
+import { verticalScale } from '@/Utilites/Styles'
 import ModalWrapper from '@/components/ModalWrapper'
 import Header from '@/components/Header'
 import BackButton from '@/components/ui/BackButton'
@@ -14,7 +14,17 @@ import { orderBy, where } from 'firebase/firestore'
 import { useAuth } from '@/contexts/authContext'
 import useFetchData from '@/hooks/useFetchData'
 import { TransactionType, WalletType } from '@/types'
-import { generateTransactionsPdf, getPeriodStart, PeriodKey, PERIODS, toJsDate, TYPE_FILTERS, TypeFilter } from '@/service/pdfservice'
+import {
+    generateTransactionsPdf,
+    getPeriodStart,
+    PdfOptions,
+    PeriodKey,
+    PERIODS,
+    savePdfToPhone,
+    toJsDate,
+    TypeFilter,
+    TYPE_FILTERS,
+} from '@/service/pdfservice'
 
 
 const ExportPdfModal = () => {
@@ -34,7 +44,7 @@ const ExportPdfModal = () => {
         orderBy("created", "desc"),
     ]);
 
-    // Applying the selected filters
+    // Apply the selected filters
     const filtered = useMemo(() => {
         const start = getPeriodStart(period);
         return allTransactions.filter((item) => {
@@ -60,22 +70,41 @@ const ExportPdfModal = () => {
         ...wallets.map((w) => ({ label: w.name, value: w.id as string })),
     ];
 
+    const buildOptions = (): PdfOptions => ({
+        transactions: filtered,
+        wallets,
+        userName: user?.name || "",
+        periodLabel: PERIODS.find((p) => p.key === period)?.label || "",
+        typeLabel: TYPE_FILTERS.find((t) => t.key === typeFilter)?.label || "",
+        walletLabel: walletOptions.find((w) => w.value === walletId)?.label || "All wallets",
+    });
+
+    // Share sheet (send to other apps, print, etc.)
     const onExport = async () => {
         if (filtered.length === 0) {
             Alert.alert("Export PDF", "No transactions found for the selected filters.");
             return;
         }
         setExporting(true);
-        const res = await generateTransactionsPdf({
-            transactions: filtered,
-            wallets,
-            userName: user?.name || "",
-            periodLabel: PERIODS.find((p) => p.key === period)?.label || "",
-            typeLabel: TYPE_FILTERS.find((t) => t.key === typeFilter)?.label || "",
-            walletLabel: walletOptions.find((w) => w.value === walletId)?.label || "All wallets",
-        });
+        const res = await generateTransactionsPdf(buildOptions());
         setExporting(false);
         if (!res.success) {
+            Alert.alert("Export PDF", res.msg);
+        }
+    };
+
+    // Save the file directly on the phone
+    const onSave = async () => {
+        if (filtered.length === 0) {
+            Alert.alert("Export PDF", "No transactions found for the selected filters.");
+            return;
+        }
+        setExporting(true);
+        const res = await savePdfToPhone(buildOptions());
+        setExporting(false);
+        if (res.success) {
+            if (res.msg) Alert.alert("Export PDF", res.msg);
+        } else {
             Alert.alert("Export PDF", res.msg);
         }
     };
@@ -198,7 +227,22 @@ const ExportPdfModal = () => {
             </View>
 
             <View style={styles.footer}>
-                <Button onPress={onExport} loading={exporting} style={{ flex: 1 }}>
+                {/* Save directly to the phone */}
+                <Button
+                    onPress={onSave}
+                    loading={exporting}
+                    style={{ backgroundColor: colors.neutral700 }}
+                >
+                    <View style={styles.buttonContent}>
+                        <Icons.DownloadSimple color={colors.white} size={verticalScale(22)} weight='bold' />
+                        <Typo color={colors.white} fontWeight={"700"} size={18}>
+                            Save to phone
+                        </Typo>
+                    </View>
+                </Button>
+
+                {/* Share sheet */}
+                <Button onPress={onExport} loading={exporting}>
                     <View style={styles.buttonContent}>
                         <Icons.FilePdf color={colors.black} size={verticalScale(22)} weight='bold' />
                         <Typo color={colors.black} fontWeight={"700"} size={18}>
@@ -259,11 +303,10 @@ const styles = StyleSheet.create({
         backgroundColor: colors.neutral700,
     },
     footer: {
-        alignItems: "center",
-        flexDirection: "row",
-        justifyContent: "center",
+        flexDirection: "column",
+        alignItems: "stretch",
         paddingHorizontal: spacingX._20,
-        gap: scale(12),
+        gap: spacingY._10,
         paddingTop: spacingY._15,
         borderTopColor: colors.neutral700,
         marginBottom: spacingY._5,

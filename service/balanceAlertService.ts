@@ -11,7 +11,7 @@ import {
     where,
 } from "firebase/firestore";
 
-// The limit is saved on the user's own document: users/{uid}.lowBalanceLimit
+
 export const getLowBalanceLimit = async (uid: string): Promise<number | null> => {
     try {
         const snap = await getDoc(doc(firestore, "users", uid));
