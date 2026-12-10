@@ -17,7 +17,7 @@ const PrivacyModal = () => {
   const policySections: policySectionType[] = [
     {
       title: "1. Introduction",
-      body: "Welcome to [App Name]. We respect your privacy and are committed to protecting your personal and financial information. This Privacy Policy explains what information we collect, how we use it, and the choices you have. By using the app, you agree to the practices described here.",
+      body: "Welcome to Expense Tracker. We respect your privacy and are committed to protecting your personal and financial information. This Privacy Policy explains what information we collect, how we use it, and the choices you have. By using the app, you agree to the practices described here.",
     },
     {
       title: "2. Information We Collect",

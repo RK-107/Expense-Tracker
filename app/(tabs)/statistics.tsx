@@ -11,6 +11,7 @@ import Loading from '@/components/ui/Loading';
 import { useAuth } from '@/contexts/authContext';
 import { fetchMonthlyStats, fetchWeeklyStats, fetchYearlyStats } from '@/service/transactionService';
 import TransactionList from '@/components/TransactionList';
+import DailySpendingButton from '@/components/dailySpendingButton';
 
 const Statistics = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -153,7 +154,9 @@ const Statistics = () => {
           </View>
 
         </ScrollView>
+
       </View>
+      <DailySpendingButton/>
     </ScreenWrapper>
   )
 }

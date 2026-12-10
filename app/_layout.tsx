@@ -20,6 +20,10 @@ const StackLayout = () => {
         presentation: "modal",
         animation: "slide_from_bottom",
       }} />
+      <Stack.Screen name='(modals)/dailySpendingModal' options={{
+        presentation: "modal",
+        animation: "slide_from_bottom",
+      }} />
     </Stack>
 
 
